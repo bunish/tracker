@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1115">
+<title>My Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PIN lock -->
+<div id="lock">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <h2 id="lockTitle">Enter PIN</h2>
+    <p id="lockMsg" class="lock-msg"></p>
+    <div id="dots"><i></i><i></i><i></i><i></i></div>
+    <div id="pad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button id="lockCancel" class="plain" hidden>Cancel</button><button data-k="0">0</button><button data-k="b" class="plain" aria-label="Backspace">⌫</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <button id="backBtn" class="icon" hidden aria-label="Back">‹</button>
+  <h1 id="title">To-do</h1>
+  <button id="menuBtn" class="icon" aria-label="Menu">⚙︎</button>
+</header>
+
+<main id="screen"></main>
+
+<button id="fab" aria-label="Add" hidden>+</button>
+
+<nav>
+  <button data-view="todo" class="active"><b>✅</b><span>To-do</span></button>
+  <button data-view="home"><b>📊</b><span>Trackers</span></button>
+</nav>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <div id="fields"></div>
+    <div class="actions">
+      <button type="button" id="delBtn" class="danger">Delete</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancelBtn" class="ghost">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="menu">
+  <h2>Menu</h2>
+  <p id="modeInfo" class="muted"></p>
+  <div class="menu-list">
+    <button id="mRefresh">↻ Refresh data</button>
+    <button id="mLock">🔒 Lock now</button>
+    <button id="mPin">🔑 Change PIN</button>
+    <button id="mSignout">↪ Sign out of Google</button>
+    <button id="mClose" class="ghost">Close</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="app.js"></script>
+</body>
+</html>
